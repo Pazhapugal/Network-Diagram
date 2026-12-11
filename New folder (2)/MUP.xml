@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MUPDefinition xsi:schemaLocation="http://schemas.dell.com/openmanage/cm/2/0/mupdefinition.xsd mupdefinition.xsd" xmlns="http://schemas.dell.com/openmanage/cm/2/0/mupdefinition.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<packageinformation>
+		<installertype>installshield installscript</installertype>
+		<packagegrouping>single_package</packagegrouping>
+		<packagingtype>zip</packagingtype>
+		<releasetype>DRVR</releasetype>
+		<name>Realtek USB Ethernet Controller</name>
+		<version>2.45.2020.0214</version>
+		<mupspecificationversion>2.4.5</mupspecificationversion>
+		<supportedoperatingsystems>			
+		    <osidentifier name="Windows7" architecture="x86"/>
+		    <osidentifier name="Windows7" architecture="x64"/>
+			<osidentifier name="Windows8" architecture="x86"/>
+			<osidentifier name="Windows8" architecture="x64"/>						
+			<osidentifier name="Windows8.1" architecture="x86"/>
+			<osidentifier name="Windows8.1" architecture="x64"/>						
+			<osidentifier name="Windows10" architecture="x86"/>
+			<osidentifier name="Windows10" architecture="x64"/>					
+		</supportedoperatingsystems>
+		<content>
+		    <Device componentID="103219">
+				<PnPInfo>
+                    <ACPIID>0BDA</ACPIID>
+                    <PnPProductID>8153</PnPProductID>
+                </PnPInfo>
+		        <Image type="DRVR" version="7.51.1216.2019">
+		            <file>production\Windows7-x86\rtux86w7.sys</file>
+		            <file>production\Windows7-x86\rtux86w7.inf</file>
+		            <file>production\Windows7-x86\rtux86w7.cat</file>		            
+		            <file>production\Windows7-x64\rtux64w7.sys</file>
+		            <file>production\Windows7-x64\rtux64w7.inf</file>
+		            <file>production\Windows7-x64\rtux64w7.cat</file>		            
+                </Image>
+		    </Device>
+		    <Device componentID="103219">
+				<PnPInfo>
+                    <ACPIID>0BDA</ACPIID>
+                    <PnPProductID>8153</PnPProductID>
+                </PnPInfo>
+		        <Image type="DRVR" version="8.58.1216.2019">
+		            <file>production\Windows8-x86\rtux86w8.sys</file>
+		            <file>production\Windows8-x86\rtux86w8.inf</file>
+		            <file>production\Windows8-x86\rtux86w8.cat</file>		            
+		            <file>production\Windows8-x64\rtux64w8.sys</file>
+		            <file>production\Windows8-x64\rtux64w8.inf</file>
+		            <file>production\Windows8-x64\rtux64w8.cat</file>		            
+                </Image>
+		    </Device>
+		    <Device componentID="103219">
+				<PnPInfo>
+                    <ACPIID>0BDA</ACPIID>
+                    <PnPProductID>8153</PnPProductID>
+                </PnPInfo>
+		        <Image type="DRVR" version="8.58.1216.2019">
+		            <file>production\Windows8.1-x86\rtux86w8.sys</file>
+		            <file>production\Windows8.1-x86\rtux86w8.inf</file>
+		            <file>production\Windows8.1-x86\rtux86w8.cat</file>		            
+		            <file>production\Windows8.1-x64\rtux64w8.sys</file>
+		            <file>production\Windows8.1-x64\rtux64w8.inf</file>
+		            <file>production\Windows8.1-x64\rtux64w8.cat</file>		            
+                </Image>
+		    </Device>
+		    <Device componentID="103219">
+				<PnPInfo>
+                    <ACPIID>0BDA</ACPIID>
+                    <PnPProductID>8153</PnPProductID>
+                </PnPInfo>
+		        <Image type="DRVR" version="10.37.1216.2019">
+		            <file>production\Windows10-x86\rtux86w10.sys</file>
+		            <file>production\Windows10-x86\rtux86w10.inf</file>
+		            <file>production\Windows10-x86\rtux86w10.cat</file>		            
+		            <file>production\Windows10-x64\rtux64w10.sys</file>
+		            <file>production\Windows10-x64\rtux64w10.inf</file>
+		            <file>production\Windows10-x64\rtux64w10.cat</file>		            
+                </Image>
+		    </Device>
+		</content>
+	</packageinformation>
+	<executable>
+		<executablename>RTNIC_DELL_INST.exe</executablename>
+	</executable>
+	<behaviors>
+	  	<behavior name="attended"/>
+		<behavior name="unattended">
+			<vendoroption>
+				<optionvalue requiresvalue="false" switch="/">s</optionvalue>
+			</vendoroption>
+		</behavior>
+		<behavior name="extractdrivers">
+			<vendoroption>
+				<optionvalue requiresvalue="false" switch="/">s</optionvalue>
+			</vendoroption>
+			<vendoroption>
+				<container>
+					<containervalue switch="/" requiresvalue="false">v</containervalue>
+					<optionvalue switch="/" requiresvalue="false">qn</optionvalue>
+				</container>
+			</vendoroption>
+			<vendoroption>
+				<container>
+					<containervalue switch="/" requiresvalue="false" valuedelimiter=" " enclose="&quot;">v</containervalue>
+					<optionvalue switch=" " requiresvalue="true" valuedelimiter="=">EXTRACTDRIVERS</optionvalue>
+				</container>
+			</vendoroption>
+		</behavior>
+                <behavior name="freshinstall"/>
+		<!-- <behavior name="help">
+			<vendoroption>
+				<optionvalue switch="/" requiresvalue="false">?</optionvalue>
+			</vendoroption>
+			<vendoroption>
+				<optionvalue switch="/" requiresvalue="false">h</optionvalue>
+			</vendoroption>
+		</behavior> -->
+	</behaviors>
+	<parameters>
+		<parametermapping name="logfile">
+			<vendoroption>
+				<container>
+					<containervalue switch="/" requiresvalue="false" valuedelimiter="">v</containervalue>
+					<optionvalue switch="" requiresvalue="true" valuedelimiter="=" enclose="&quot;">LOGFILE</optionvalue>
+				</container>
+			</vendoroption>
+		</parametermapping>
+		<parametermapping name="force">
+			<vendoroption>
+				<container>
+					<containervalue switch="/" requiresvalue="false">v</containervalue>
+					<optionvalue switch="" requiresvalue="false">FORCE=false</optionvalue>
+				</container>
+			</vendoroption>
+		</parametermapping>
+	</parameters>
+	<returncodes>
+		<returncodemapping name="SUCCESS">
+			<vendorreturncode>0</vendorreturncode>
+		</returncodemapping>
+		<returncodemapping name="ERROR">
+			<vendorreturncode>1603</vendorreturncode>
+		</returncodemapping>
+		<returncodemapping name="REBOOT_REQUIRED">
+			<vendorreturncode>3010</vendorreturncode>
+		</returncodemapping>
+		<returncodemapping name="DEP_SOFT_ERROR">
+			<vendorreturncode>3</vendorreturncode>
+		</returncodemapping>
+		<returncodemapping name="ERROR_INSTALL_PLATFORM_UNSUPPORTED">
+			<vendorreturncode>1633</vendorreturncode>
+		</returncodemapping>
+		<returncodemapping name="REBOOTING_SYSTEM">
+			<vendorreturncode>1641</vendorreturncode>
+		</returncodemapping>
+		<returncodemapping name="UNKNOWN_OPTION">
+			<vendorreturncode>1608</vendorreturncode>
+		</returncodemapping>
+	</returncodes>
+	<inventorymetadata>
+		<fullpackageidentifier>
+			<registrykeys>
+    		    <registrykey componentID="103219">
+                    <name>HKEY_LOCAL_MACHINE\SOFTWARE\Dell\ManageableUpdatePackage\RTUNIC_DELL_INST\Version\Version</name>     
+                    <value>2.45.2020.0214</value>                     
+                    <displayName>HKEY_LOCAL_MACHINE\SOFTWARE\Dell\ManageableUpdatePackage\RTUNIC_DELL_INST\Version\DisplayName</displayName>
+                    <displayValue>"Realtek USB Ethernet Controller"</displayValue>                    
+    		    </registrykey>
+       		</registrykeys>
+		</fullpackageidentifier>
+	</inventorymetadata>
+</MUPDefinition>
